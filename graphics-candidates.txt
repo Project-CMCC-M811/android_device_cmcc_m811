@@ -1,0 +1,21 @@
+# M811 graphics inventory, relative to the stock system partition.
+# Research only. No extraction, packaging or redistribution is implied.
+# AI contributor: OpenAI Codex
+
+# EGL loader candidates and their vendor dependencies.
+vendor/lib/egl/libEGL_adreno.so
+vendor/lib/egl/libGLESv1_CM_adreno.so
+vendor/lib/egl/libGLESv2_adreno.so
+vendor/lib/libadreno_utils.so
+vendor/lib/libgsl.so
+
+# A3xx shader compiler candidates. Runtime selection remains unverified.
+vendor/lib/libsc-a3xx.so
+vendor/lib/libllvm-a3xx.so
+
+# Legacy ABI reference. Check a source-built provider before choosing a library.
+lib/libstlport.so
+
+# Firmware candidates. Verify the kernel's actual requests.
+etc/firmware/a300_pfp.fw
+etc/firmware/a300_pm4.fw
