@@ -24,3 +24,6 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 838860800
 BOARD_CACHEIMAGE_PARTITION_SIZE := 134217728
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 2516582400
+
+# Include platform policy before any device-specific rules.
+include device/qcom/sepolicy/sepolicy.mk
