@@ -9,6 +9,12 @@ TARGET_BOARD_PLATFORM := msm8226
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_NO_BOOTLOADER := true
 
+# M811 experimental kernel binding. The checkout is linked at
+# kernel/cmcc/m811 by scripts/link_m811_kernel.sh.
+TARGET_KERNEL_SOURCE := kernel/cmcc/m811
+TARGET_KERNEL_CONFIG := m811_experimental_defconfig
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(CURDIR)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
+
 # Android boot header layout verified against the original boot images.
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 2048
