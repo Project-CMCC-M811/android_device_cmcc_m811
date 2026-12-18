@@ -17,7 +17,7 @@ TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(CURDIR)/prebuilts/gcc/linux-x86/arm/arm-
 
 # Transitional, locally extracted factory QCDT. Regenerate with
 # scripts/prepare_m811_qcdt.py; this is not a source-built device tree.
-BOARD_KERNEL_PREBUILT_DT := $(CURDIR)/out/m811-build-inputs/qcdt-stock.img
+BOARD_KERNEL_PREBUILT_DT := $(CURDIR)/../m811-build-inputs/qcdt-stock.img
 
 # Android boot header layout verified against the original boot images.
 BOARD_KERNEL_BASE := 0x00000000
@@ -25,6 +25,9 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_SEPARATED_DT := true
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x02000000
 BOARD_MKBOOTIMG_ARGS += --second_offset 0x00f00000 --tags_offset 0x01e00000
+
+# Factory kernel command line; build/core appends buildvariant=userdebug.
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 selinux=0
 
 # Keep the stock ext4 filesystem length below the physical userdata limit.
 TARGET_USERIMAGES_USE_EXT4 := true
@@ -34,6 +37,7 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 838860800
 BOARD_CACHEIMAGE_PARTITION_SIZE := 134217728
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 2516582400
+BOARD_FLASH_BLOCK_SIZE := 131072
 
 # Include platform policy before any device-specific rules.
 include device/qcom/sepolicy/sepolicy.mk
