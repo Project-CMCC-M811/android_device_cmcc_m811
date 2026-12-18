@@ -15,6 +15,10 @@ TARGET_KERNEL_SOURCE := kernel/cmcc/m811
 TARGET_KERNEL_CONFIG := m811_experimental_defconfig
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(CURDIR)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
 
+# Transitional, locally extracted factory QCDT. Regenerate with
+# scripts/prepare_m811_qcdt.py; this is not a source-built device tree.
+BOARD_KERNEL_PREBUILT_DT := $(CURDIR)/out/m811-build-inputs/qcdt-stock.img
+
 # Android boot header layout verified against the original boot images.
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 2048
