@@ -9,4 +9,24 @@ PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=320
 # Early mounts for the M811 experimental boot image.
 PRODUCT_COPY_FILES += \
     device/cmcc/m811/rootdir/init.qcom.rc:root/init.qcom.rc \
+    device/cmcc/m811/rootdir/ueventd.qcom.rc:root/ueventd.qcom.rc \
     device/cmcc/m811/rootdir/fstab.qcom:root/fstab.qcom
+
+# CAF msm8974 family sources provide the msm8226 hardware modules.
+PRODUCT_PACKAGES += \
+    gralloc.msm8226 \
+    hwcomposer.msm8226 \
+    memtrack.msm8226
+
+# Private, verified LT7423 libraries and A305B firmware. Never commit the binaries.
+PRODUCT_COPY_FILES += \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/egl/libEGL_adreno.so:system/vendor/lib/egl/libEGL_adreno.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/egl/libGLESv1_CM_adreno.so:system/vendor/lib/egl/libGLESv1_CM_adreno.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/egl/libGLESv2_adreno.so:system/vendor/lib/egl/libGLESv2_adreno.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/libadreno_utils.so:system/vendor/lib/libadreno_utils.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/libgsl.so:system/vendor/lib/libgsl.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/libsc-a3xx.so:system/vendor/lib/libsc-a3xx.so \
+    $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/libllvm-a3xx.so:system/vendor/lib/libllvm-a3xx.so \
+    $(CURDIR)/../m811-build-inputs/graphics/lib/libstlport.so:system/lib/libstlport.so \
+    $(CURDIR)/../m811-build-inputs/graphics/etc/firmware/a330_pfp.fw:system/etc/firmware/a330_pfp.fw \
+    $(CURDIR)/../m811-build-inputs/graphics/etc/firmware/a330_pm4.fw:system/etc/firmware/a330_pm4.fw

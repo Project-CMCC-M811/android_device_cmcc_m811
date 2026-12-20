@@ -1,0 +1,4 @@
+# M811 graphics nodes. AI contributor: OpenAI Codex
+# Match the verified LT7423 ramdisk modes. SELinux remains in effect.
+/dev/kgsl-3d0 0666 system system
+/dev/ion      0664 system system
