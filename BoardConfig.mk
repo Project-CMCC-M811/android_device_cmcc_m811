@@ -1,5 +1,5 @@
 # AI contributor: OpenAI Codex
-# Configuration bring-up only. No kernel source or prebuilt has been selected.
+# Experimental source kernel and factory board data. Offline validation only.
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_ABI := armeabi-v7a
@@ -41,3 +41,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 
 # Include platform policy before any device-specific rules.
 include device/qcom/sepolicy/sepolicy.mk
+BOARD_SEPOLICY_DIRS += device/cmcc/m811/sepolicy
+
+# Avoid automatic e2fsck -y on user-requested shutdown during bring-up.
+TARGET_INIT_UMOUNT_AND_FSCK_IS_UNSAFE := true

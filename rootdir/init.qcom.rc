@@ -1,0 +1,5 @@
+# M811 bring-up only. AI contributor: OpenAI Codex
+# The platform imports this file via ro.hardware=qcom.
+# Mount all three entries before post-fs and load the system service definitions.
+on fs
+    mount_all /fstab.qcom
