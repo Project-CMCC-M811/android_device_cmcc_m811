@@ -27,11 +27,6 @@ PRODUCT_PACKAGES += \
     hwcomposer.msm8226 \
     memtrack.msm8226
 
-# The CAF lights HAL applies Android brightness to lcd-backlight. Without it
-# the kernel never learns the bootloader-enabled backlight state, so screen-off
-# cannot turn the PWM backlight off.
-PRODUCT_PACKAGES += lights.msm8226
-
 # Private, verified LT7423 libraries and A305B firmware. Never commit the binaries.
 PRODUCT_COPY_FILES += \
     $(CURDIR)/../m811-build-inputs/graphics/vendor/lib/egl/libEGL_adreno.so:system/vendor/lib/egl/libEGL_adreno.so \
