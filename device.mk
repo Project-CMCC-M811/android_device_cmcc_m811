@@ -5,6 +5,15 @@ TARGET_SCREEN_HEIGHT := 1280
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=320
+# Use the factory HWC composition path. GPU-only composition of this A305
+# framebuffer produces row-shifted output; MDP composition renders correctly.
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sf.fb_always_on=1 \
+    debug.sf.hw=1 \
+    debug.egl.hw=1 \
+    debug.composition.type=c2d \
+    persist.hwc.mdpcomp.enable=true \
+    debug.mdpcomp.logs=0
 
 # Early mounts for the M811 experimental boot image.
 PRODUCT_COPY_FILES += \
