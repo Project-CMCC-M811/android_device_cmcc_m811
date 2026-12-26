@@ -1,3 +1,6 @@
+# M811 changes (notice prepared 2026-12-26 by OpenAI Codex):
+# OpenAI Codex - 2026-12-17, 2026-12-20, 2026-12-26
+# DeepSeek Flash - 2026-12-21
 # AI contributor: OpenAI Codex
 # Native portrait panel on the LT7423 V1 sample.
 TARGET_SCREEN_WIDTH := 720

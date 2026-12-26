@@ -1,3 +1,6 @@
+# M811 changes (notice prepared 2026-12-26 by OpenAI Codex):
+# OpenAI Codex - 2026-12-17, 2026-12-20, 2026-12-26
+# DeepSeek Flash - 2026-12-18
 # AI contributor: OpenAI Codex
 # Experimental source kernel and factory board data. Offline validation only.
 TARGET_ARCH := arm

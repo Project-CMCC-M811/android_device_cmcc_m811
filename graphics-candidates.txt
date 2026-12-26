@@ -1,3 +1,6 @@
+# M811 changes (notice prepared 2026-12-26 by OpenAI Codex):
+# OpenAI Codex - 2026-12-17, 2026-12-20
+# DeepSeek Flash - 2026-12-21
 # Local-only M811 graphics files relative to factory System.
 # AI contributor: OpenAI Codex
 vendor/lib/egl/libEGL_adreno.so
