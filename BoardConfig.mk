@@ -10,13 +10,13 @@ BOARD_USES_QCOM_HARDWARE := true
 TARGET_NO_BOOTLOADER := true
 
 # M811 experimental kernel binding. The checkout is linked at
-# kernel/cmcc/m811 by scripts/link_m811_kernel.sh.
+# kernel/cmcc/m811 in the platform tree.
 TARGET_KERNEL_SOURCE := kernel/cmcc/m811
 TARGET_KERNEL_CONFIG := m811_experimental_defconfig
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(CURDIR)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
 
 # Transitional, locally extracted factory QCDT. Regenerate with
-# scripts/prepare_m811_qcdt.py; this is not a source-built device tree.
+# vendor/cmcc/m811/scripts/prepare.py; this is not a source-built device tree.
 BOARD_KERNEL_PREBUILT_DT := $(CURDIR)/../m811-build-inputs/qcdt-stock.img
 
 # Android boot header layout verified against the original boot images.

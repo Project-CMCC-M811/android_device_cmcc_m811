@@ -3,3 +3,7 @@
 # Mount all three entries before post-fs and load the system service definitions.
 on fs
     mount_all /fstab.qcom
+
+# OpenAI Codex: sync the initial backlight after the boot animation.
+on property:sys.boot_completed=1
+    write /sys/class/leds/lcd-backlight/brightness 102
