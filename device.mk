@@ -1,5 +1,5 @@
 # M811 changes (notice prepared 2026-12-26 by OpenAI Codex):
-# OpenAI Codex - 2026-12-17, 2026-12-20, 2026-12-26
+# OpenAI Codex - 2026-12-17, 2026-12-20, 2026-12-26, 2026-12-27
 # DeepSeek Flash - 2026-12-21
 # AI contributor: OpenAI Codex
 # Native portrait panel on the LT7423 V1 sample.
@@ -23,6 +23,11 @@ PRODUCT_COPY_FILES += \
     device/cmcc/m811/rootdir/init.qcom.rc:root/init.qcom.rc \
     device/cmcc/m811/rootdir/ueventd.qcom.rc:root/ueventd.qcom.rc \
     device/cmcc/m811/rootdir/fstab.qcom:root/fstab.qcom
+
+# Android 7.1 starts UsbService only when a supported USB role is declared.
+# Use the existing accessory gadget. Do not advertise unverified USB host mode.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml
 
 # CAF msm8974 family sources provide the msm8226 hardware modules.
 PRODUCT_PACKAGES += \
