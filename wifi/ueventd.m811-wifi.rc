@@ -1,0 +1,2 @@
+# OpenAI Codex. Only the system service needs the activation node.
+/dev/wcnss_wlan 0660 system system

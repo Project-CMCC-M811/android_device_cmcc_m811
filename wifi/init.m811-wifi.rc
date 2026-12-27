@@ -1,0 +1,23 @@
+# OpenAI Codex. Mount only the original board's firmware and NV, read-only.
+on fs
+    mkdir /firmware 0755 root root
+    mkdir /m811-radio 0750 root system
+    mkdir /m811-radio/nv 0750 root system
+    mount vfat /dev/block/platform/msm_sdcc.1/by-name/modem /firmware ro nosuid nodev noexec wait shortname=lower,uid=1000,gid=1000,dmask=022,fmask=133,context=u:object_r:firmware_file:s0
+    mount ext4 /dev/block/platform/msm_sdcc.1/by-name/persist /m811-radio/nv ro nosuid nodev noexec wait noload,context=u:object_r:firmware_file:s0
+
+on boot
+    setprop wifi.interface wlan0
+
+service m811_wcnss /system/bin/wcnss_service
+    class main
+    user system
+    group system wifi
+    oneshot
+
+service wpa_supplicant /system/bin/wpa_supplicant -iwlan0 -Dnl80211 -c/data/misc/wifi/wpa_supplicant.conf -e/data/misc/wifi/entropy.bin
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    group wifi inet net_admin net_raw system
+    disabled
+    oneshot
