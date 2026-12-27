@@ -1,14 +1,17 @@
 <!-- source-language: zh-CN -->
-[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
+[English](README.en.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811) · [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md) · [构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)
 
-# M811 机型配置
+# CMCC M811 · 机型配置
 
-**非官方实验源码。LT7423 v1 样机曾异常发热，暂停实机测试，请勿刷写。**
+**非官方实验源码。LT7423 V1 样机严重发热，暂停实机测试，请勿刷写。**
 
-LineageOS 14.1（Android 7.1.2）使用 `device/cmcc/m811` 和 `lineage_m811-userdebug`。需要同一版本清单中的 `vendor/cmcc/m811`、`kernel/cmcc/m811` 和平台树外的本地输入。System 展开上限为 800 MiB。
+LineageOS 14.1（Android 7.1.2）将本仓检出到 `device/cmcc/m811`。构建目标为 `lineage_m811-userdebug`。请按产品页的固定清单配齐内核和 Vendor 仓，再在平台目录外准备原厂输入。
 
-完整系统试编还要指定 `TARGET_KERNEL_ADDITIONAL_CONFIG=m811_p1d.config`。完成启动时仅同步一次背光至 102，未实现亮度调节。历史命令行含 `selinux=0`，实际安全状态待核验。早期拆分版本完成过离线试编，原始 System 未通过文件系统检查。当前提交未完成整套验证，启动安全性未知。
+| 要查的内容 | 从这里开始 |
+|---|---|
+| 机型、系统与产品配置 | [lineage.mk](lineage.mk) · [device.mk](device.mk) |
+| 启动参数与镜像容量 | [BoardConfig.mk](BoardConfig.mk) 限制 Boot 为 16 MiB、展开后的 System 为 800 MiB。命令行含 `selinux=0`，实际安全状态待核查。 |
+| 挂载和启动行为 | [fstab.qcom](rootdir/fstab.qcom) · [init.qcom.rc](rootdir/init.qcom.rc)。启动完成后设置一次背光值 102。 |
+| 内核编译 | [兼容规则](build/tasks/kernel_compat.mk)引入本地温度表。试编还需 `TARGET_KERNEL_ADDITIONAL_CONFIG=m811_p1d.config`。 |
 
-寒辰负责决策和实机验证。OpenAI Codex 与 DeepSeek Flash 参与适配。原创配置按 [Apache-2.0](LICENSE) 提供。
-
-配套公开后的入口 · [14.1 状态](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.md) · [构建说明](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.md)
+寒辰参与决策和实机验证。OpenAI Codex 与 DeepSeek Flash 参与适配。原创配置采用 [Apache-2.0](LICENSE)。

@@ -1,14 +1,17 @@
 <!-- source-language: zh-CN -->
-[简体中文](README.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811)
+[简体中文](README.md) · [Project-CMCC-M811](https://github.com/Project-CMCC-M811) · [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) · [Build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md)
 
-# M811 device configuration
+# CMCC M811 · Device configuration
 
-**Unofficial experimental source. Testing stopped after excessive heat on the LT7423 v1 unit. Do not flash.**
+**Unofficial experimental sources. Severe heat on an LT7423 V1 unit has halted device testing. Do not flash.**
 
-LineageOS 14.1 (Android 7.1.2) uses `device/cmcc/m811` and `lineage_m811-userdebug`. Use matching revisions of `vendor/cmcc/m811` and `kernel/cmcc/m811` from the same manifest. Local inputs live outside the platform tree. The expanded System image must fit within 800 MiB.
+LineageOS 14.1 (Android 7.1.2) uses this checkout at `device/cmcc/m811` with target `lineage_m811-userdebug`. Use the product’s pinned manifests for the matching kernel and vendor repositories. Prepare stock inputs outside the platform tree.
 
-The complete platform trial also uses `TARGET_KERNEL_ADDITIONAL_CONFIG=m811_p1d.config`. The boot completion hook sets the backlight to 102 once. Brightness control is unavailable. The inherited command line includes `selinux=0`. The effective security state is unverified. An earlier split revision built offline. Its original System failed a filesystem check. This revision has not undergone full validation. Boot safety is unknown.
+| Topic | Starting points |
+|---|---|
+| Device and product configuration | [lineage.mk](lineage.mk) · [device.mk](device.mk) |
+| Boot parameters and image sizes | [BoardConfig.mk](BoardConfig.mk) limits Boot to 16 MiB and expanded System to 800 MiB. The command line includes `selinux=0`. The effective security state is unverified. |
+| Mounts and startup | [fstab.qcom](rootdir/fstab.qcom) · [init.qcom.rc](rootdir/init.qcom.rc). Boot completion sets the backlight to 102 once. |
+| Kernel build | [Compatibility rules](build/tasks/kernel_compat.mk) include the local thermistor table. The trial build also requires `TARGET_KERNEL_ADDITIONAL_CONFIG=m811_p1d.config`. |
 
-HanChen directed the work and tested the device. OpenAI Codex and DeepSeek Flash contributed to the port. Original configuration is available under [Apache-2.0](LICENSE).
-
-Planned links for the coordinated release · [14.1 status](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/README.en.md) · [Build notes](https://github.com/Project-CMCC-M811/LineageOS/blob/main/versions/14.1/BUILD.en.md)
+HanChen helped make decisions and tested the device. OpenAI Codex and DeepSeek Flash contributed to the port. Original configuration is under [Apache-2.0](LICENSE).
