@@ -1,5 +1,10 @@
 # M811 bring-up only. AI contributor: OpenAI Codex
 # The platform imports this file via ro.hardware=qcom.
+# Request the shared CPU ceiling used in the short P2 trials.
+# This does not replace thermal protection or guarantee a sustained limit.
+on early-init
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 600000
+
 # Mount all three entries before post-fs and load the system service definitions.
 on fs
     mount_all /fstab.qcom
