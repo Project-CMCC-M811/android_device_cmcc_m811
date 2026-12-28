@@ -29,6 +29,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml
 
+# OpenAI Codex. Use Android's software codecs until hardware decode is validated.
+PRODUCT_COPY_FILES += \
+    device/cmcc/m811/media_codecs.xml:system/etc/media_codecs.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:system/etc/media_codecs_google_audio.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:system/etc/media_codecs_google_video.xml \
+    frameworks/av/media/libstagefright/data/media_codecs_google_tv.xml:system/etc/media_codecs_google_tv.xml
+
 # CAF msm8974 family sources provide the msm8226 hardware modules.
 PRODUCT_PACKAGES += \
     gralloc.msm8226 \
